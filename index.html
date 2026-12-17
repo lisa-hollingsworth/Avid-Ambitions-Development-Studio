@@ -1,117 +1,30 @@
-<!DOCTYPE html>
-<!-- Copyright 2020 the V8 project authors. All rights reserved.
-Use of this source code is governed by a BSD-style license that can be
-found in the LICENSE file. -->
-
-<html lang="en">
-
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>V8 Tools Landing Page</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Official public development studio for Avid Ambitions Cyber Academy — TexIcon | Intel Re-Engineered.">
+<title>Avid Ambitions Development Studio | TexIcon</title>
 <style>
-body {
-  font-family: sans-serif;
-  color: white;
-  margin-left: 5%;
-  margin-right: 5%;
-  background-color: #000000;
-  text-align: center;
-}
-.content{
-  background-color: #000000;
-  padding: 10px 5px 5px 10px ;
-  margin: auto;
-  max-width: 80%;
-}
-a:link, a:visited {
-  background-color: #BB86FC;
-  color: black;
-  padding: 15px 25px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  border-radius: 2px;
-}
-a:hover, a:active {
-  background-color: white;
-  color:black;
-}
-.grid-container {
-  display: grid;
-  grid-template-columns: auto auto auto;
-  padding: auto;
-  background-color: #000000;
-  grid-gap: 15px;
-}
-.grid-2{
-  grid-template-columns: auto auto;
-}
-.card {
-  text-align: center;
-  padding: 10px 50px 10px 50px ;
-  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-  background-color: #121212;
-  width: auto;
-  border-radius: 10px;
-}
-.card:hover {
-  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
-}
-dd, dt {
-  padding: 10px 10px 10px 10px;
-  margin: auto;
-}
+:root{color-scheme:dark;--bg:#17171c;--panel:#202027;--raised:#282831;--line:#45404c;--text:#fff;--muted:#c2bdca;--purple:#b78aff;--turq:#24dfd0;--rose:#f28bbe;--on-accent:#17171c;--selected:#352b47}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f7f5fa;--raised:#f0edf4;--line:#d8d1df;--text:#24212b;--muted:#595465;--purple:#6335a2;--turq:#00776d;--rose:#a2356c;--on-accent:#fff;--selected:#eee4fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:var(--turq)}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--turq);outline-offset:4px}button{font:inherit;cursor:pointer}.skip{position:absolute;top:-5rem;left:1rem;background:var(--panel);padding:.5rem;z-index:5}.skip:focus{top:1rem}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:var(--panel);border-bottom:1px solid var(--line);padding:1rem 1.5rem}.brand{display:flex;align-items:center;gap:.8rem}.brand svg{width:36px;height:36px;flex:none}.brand strong{display:block;font-size:1rem}.brand small{display:block;color:var(--turq);font-size:.7rem;letter-spacing:.13em}.header-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.85rem}.theme-button{background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 75px)}aside{padding:1.5rem 1rem;background:var(--panel);border-right:1px solid var(--line)}.explorer{position:sticky;top:1rem}.eyebrow{color:var(--muted);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}nav a{display:flex;align-items:center;gap:.8rem;color:var(--text);text-decoration:none;font-size:.9rem;padding:.65rem .75rem;border-radius:5px;margin:.2rem 0}nav a:hover,nav a:focus{background:var(--selected);color:var(--purple)}nav span{color:var(--purple);font-size:.72rem}nav a:last-child span{color:var(--rose)}.aside-note{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;color:var(--muted);font-size:.8rem}
+main{padding:clamp(1.2rem,4vw,3.5rem);width:100%;max-width:1180px;margin:auto}.hero{padding-bottom:2rem;border-bottom:1px solid var(--line)}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-.06em;color:var(--purple);margin:.6rem 0}.tagline{font-size:clamp(1.25rem,2.7vw,1.8rem);font-weight:650;color:var(--turq);margin:.25rem 0}.lead{max-width:65ch;color:var(--muted)}.status{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:.2rem .65rem;font-size:.77rem;color:var(--muted)}section{padding:1.8rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}h2{font-size:1.5rem;letter-spacing:-.025em;margin:0 0 .75rem}h2 span{color:var(--purple);font-size:.85rem;margin-right:.6rem}h3{font-size:1rem;margin:.2rem 0 .5rem}p{margin:.5rem 0 1rem}li{margin:.4rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:1rem}.card{padding:1rem;border:1px solid var(--line);background:var(--panel);border-radius:8px}.card h3{color:var(--turq)}.card p{color:var(--muted);font-size:.93rem;margin-bottom:0}.muted{color:var(--muted);font-size:.86rem}.preview{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}.bar{background:var(--raised);border-bottom:1px solid var(--line);padding:.65rem 1rem;color:var(--purple);font-size:.8rem}.mock{padding:1.2rem}.search{border:1px solid var(--turq);border-radius:6px;margin:1rem 0;padding:.8rem 1rem;color:var(--muted);background:var(--bg)}.search b{color:var(--turq);margin-right:.6rem}.mock-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem}.mock-grid .card{background:var(--bg)}.timeline{border-left:2px solid var(--purple);padding-left:1.2rem}time{color:var(--turq);font-size:.85rem;font-weight:650}textarea{display:block;width:100%;max-width:760px;resize:vertical;font:inherit;padding:1rem;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px}.submit{border:0;background:var(--turq);color:var(--on-accent);border-radius:5px;padding:.65rem 1.1rem;font-weight:650;margin:.8rem 0}#thoughts h2 span{color:var(--rose)}footer{padding:1.5rem 0 0;font-size:.85rem;color:var(--muted)}footer strong{color:var(--rose)}
+@media(max-width:720px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:.7rem 1rem}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{font-size:.8rem;padding:.4rem;gap:.4rem}.aside-note{display:none}.mock-grid{grid-template-columns:1fr}header{padding:.8rem 1rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-  <body>
-    <div class="content">
-      <h1>Welcome to the V8 Tools Landing Page</h1>
-      <p>Search through this page to find about the V8 tools to debug, trace and analyze the log files.</p>
-        <dl class="grid-container">
-          <div class="card">
-            <dt><a href="./system-analyzer/index.html">System Analyzer</a></dt>
-            <dd>A unified web interface to trace, debug and analyse patterns of how Maps/ICs are created in the real world applications.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./callstats.html">Callstats</a></dt>
-            <dd>Visualize and compare runtime call stats.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./heap-stats/index.html">Heap Stats</a></dt>
-            <dd>Visualize heap memory usage.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./parse-processor.html">Parse Processor</a></dt>
-            <dd>Analyse parse, compile and first-execution.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./profview/index.html">Profview</a></dt>
-            <dd>Fancy sampling profile viewer.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./tick-processor.html">Tick Processor</a></dt>
-            <dd>Simple sampling profile viewer.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./turbolizer/index.html">Turbolizer</a></dt>
-            <dd>Visualise the sea of nodes graph generated by TurboFan.</dd>
-          </div>
-          <div class="card">
-            <dt><a href="./zone-stats/index.html">Zone Stats</a></dt>
-            <dd>Analyse zone memory usage.</dd>
-          </div>
-        </dl>
-        <dl class="grid-container grid-2">
-          <div class="card">
-            <dt><a href="https://v8.dev/tools/versions">Other V8 Versions</a></dt>
-            <dd>Archived versions of V8 tools</dd>
-          </div>
-          <div class="card">
-            <dt><a href="https://v8.dev">V8.Dev</a></dt>
-            <dd>The main V8 website.</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </body>
-</html>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L37 20 20 37 3 20Z" fill="none" stroke="var(--purple)" stroke-width="2"/><path d="M12 27L20 10 28 27M15 21H25" fill="none" stroke="var(--turq)" stroke-width="2.5" stroke-linecap="round"/></svg><div><strong>Avid Ambitions Development Studio</strong><small>INTEL RE-ENGINEERED</small></div></div><div class="header-actions"><a href="https://github.com/lisa-hollingsworth/Avid-Ambitions-Development-Studio">GitHub repository ↗</a><button class="theme-button" type="button" id="theme" aria-label="Switch to light mode">Light mode</button></div></header>
+<div class="shell"><aside><div class="explorer"><p class="eyebrow">Project Explorer</p><nav aria-label="Project sections"><a href="#vision"><span>01</span>Original Vision</a><a href="#design"><span>02</span>Design Outline</a><a href="#visual"><span>03</span>Visual Concept</a><a href="#roadmap"><span>04</span>Development Roadmap</a><a href="#history"><span>05</span>Development History</a><a href="#thoughts"><span>06</span>Thought Box</a></nav><div class="aside-note">Avid Ambitions Cyber Academy<br>Public showcase · In development</div></div></aside>
+<main id="main"><div class="hero"><span class="eyebrow">Avid Ambitions Cyber Academy</span><h1>Tex<span style="color:var(--turq)">Icon</span></h1><p class="tagline">Intel Re-Engineered</p><p class="lead">An outcome-driven approach to discovering, understanding and applying existing technical information.</p><span class="status">Public concept · In development</span></div>
+<section id="vision"><h2><span>01</span>Original Vision</h2><p>AACA originated from a practical challenge: finding the correct technical command to accomplish a task without already knowing the command or navigating extensive documentation.</p><p>TexIcon is conceived as a platform where learners describe what they want to accomplish and discover relevant commands, operations and technical explanations. The information already exists; TexIcon reimagines the way it is accessed and applied.</p><p class="muted">Originally conceived by Avid Ambitions, developed with AI assistance and informed by authoritative technical documentation and established computing standards.</p></section>
+<section id="design"><h2><span>02</span>Design Outline</h2><div class="grid"><div class="card"><h3>Outcome-first discovery</h3><p>One universal search for a task, command, term, error or technical question. No skill-level selection required before searching.</p></div><div class="card"><h3>Quick Actions</h3><p>A compact, direct answer and related technical operations alongside a comprehensive explanation.</p></div><div class="card"><h3>Connected learning</h3><p>Foundational concepts, syntax, parameters, practical applications and related topics support deeper understanding.</p></div><div class="card"><h3>Accuracy first</h3><p>Authoritative references, platform context and verification are central to the intended learning experience.</p></div></div></section>
+<section id="visual"><h2><span>03</span>Visual Concept</h2><p>Illustrative layout only — not a working application, live search or production build.</p><div class="preview"><div class="bar">TexIcon / Interface concept</div><div class="mock"><strong>What do you want to accomplish today?</strong><div class="search"><b aria-hidden="true">⌕</b>Describe an outcome, command or technical question…</div><div class="mock-grid"><div class="card"><h3>Technical explanation</h3><p>Context, function, syntax, parameters, output and connected concepts.</p></div><div class="card"><h3>Quick Actions</h3><p>Direct answer and related operations.</p></div></div></div></div><p class="muted">This independent visual concept will be replaced as approved designs evolve.</p></section>
+<section id="roadmap"><h2><span>04</span>Development Roadmap</h2><ul><li>Refine outcome-driven search and the Quick Actions experience.</li><li>Expand technical coverage with authoritative source verification.</li><li>Connect immediate solutions with comprehensive learning resources.</li><li>Qualify accuracy, accessibility, usability and release readiness before public application access.</li></ul><p class="muted">Roadmap items are development goals, not promises of completed functionality.</p></section>
+<section id="history"><h2><span>05</span>Development History</h2><div class="timeline"><time datetime="2026-12-16">December 16, 2026</time><h3>Public Development Studio established</h3><p>Public repository created, GitHub Pages hosting configured and TexIcon selected as the working product identity.</p><a href="https://github.com/lisa-hollingsworth/Avid-Ambitions-Development-Studio/commits/main/">View public commit history ↗</a></div></section>
+<section id="thoughts"><h2><span>06</span>Thought Box</h2><p>Ideas, suggestions, criticism — what's on your mind?</p><form action="https://github.com/lisa-hollingsworth/Avid-Ambitions-Development-Studio/issues/new" method="get"><input type="hidden" name="title" value="Thought Box"><label for="thought" class="muted">Your thoughts</label><textarea id="thought" name="body" rows="5" maxlength="2000" placeholder="What's on your mind?" required></textarea><button class="submit" type="submit">Continue to submit on GitHub</button></form><p class="muted">Opens a draft public GitHub issue for review. A GitHub account is required to post, and issues must be enabled. Do not include private or sensitive information.</p></section>
+<footer><strong>Public vision. Private engineering. Controlled publication.</strong><p>© 2026 Avid Ambitions · Official public Development Studio</p></footer></main></div>
+<script>const root=document.documentElement;const button=document.getElementById('theme');button.addEventListener('click',()=>{const light=root.dataset.theme!=='light';root.dataset.theme=light?'light':'dark';button.textContent=light?'Dark mode':'Light mode';button.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');});</script>
+</body></html>
